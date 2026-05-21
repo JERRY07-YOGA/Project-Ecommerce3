@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | ElectroMart</title>
+    <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body class="admin-body" data-page="admin">
+    <div class="admin-app">
+      <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="sidebar-brand">
+          <img src="../assets/logo-mark.svg" alt="ElectroMart logo" class="sidebar-logo" />
+          <div>
+            <span class="sidebar-eyebrow">Seller Panel</span>
+            <strong>ElectroMart Admin</strong>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="sidebar-link active" data-section="dashboard"><i class="ri-dashboard-line"></i><span>Dashboard</span></button>
+          <button class="sidebar-link" data-section="products"><i class="ri-shopping-bag-3-line"></i><span>Products</span></button>
+          <button class="sidebar-link" data-section="orders"><i class="ri-file-list-3-line"></i><span>Orders</span></button>
+          <button class="sidebar-link" data-section="users"><i class="ri-group-line"></i><span>Users</span></button>
+          <button class="sidebar-link" data-section="analytics"><i class="ri-line-chart-line"></i><span>Analytics</span></button>
+          <button class="sidebar-link" data-section="reviews"><i class="ri-chat-review-line"></i><span>Reviews</span></button>
+          <button class="sidebar-link" data-section="coupons"><i class="ri-coupon-3-line"></i><span>Coupons</span></button>
+          <button class="sidebar-link" data-section="inventory"><i class="ri-archive-stack-line"></i><span>Inventory</span></button>
+          <button class="sidebar-link" data-section="settings"><i class="ri-settings-3-line"></i><span>Settings</span></button>
+          <button class="sidebar-link danger" id="sidebar-logout"><i class="ri-logout-box-r-line"></i><span>Logout</span></button>
+        </nav>
+      </aside>
+
+      <div class="admin-overlay" id="admin-overlay"></div>
+
+      <div class="admin-shell">
+        <header class="admin-topbar glass-card">
+          <div class="topbar-left">
+            <button class="icon-btn mobile-only" id="sidebar-toggle" type="button" aria-label="Toggle sidebar">
+              <i class="ri-menu-4-line"></i>
+            </button>
+            <form class="topbar-search" id="global-search-form">
+              <i class="ri-search-line"></i>
+              <input id="global-search-input" type="search" placeholder="Search products, orders, users..." autocomplete="off" />
+            </form>
+          </div>
+
+          <div class="topbar-right">
+            <div class="topbar-chip" id="admin-datetime">
+              <i class="ri-time-line"></i>
+              <span>Loading time...</span>
+            </div>
+            <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme">
+              <i class="ri-moon-clear-line"></i>
+            </button>
+            <button class="icon-btn notification-btn" id="notifications-btn" type="button" aria-label="Notifications">
+              <i class="ri-notification-3-line"></i>
+              <b id="notifications-badge">0</b>
+            </button>
+            <div class="admin-profile" id="admin-profile">
+              <div class="admin-avatar" id="admin-avatar">A</div>
+              <div>
+                <strong id="admin-name">Admin</strong>
+                <span id="admin-role">Administrator</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="admin-main">
+          <section class="admin-hero glass-card" id="admin-hero"></section>
+          <section class="admin-content glass-card" id="admin-content"></section>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal-layer hidden" id="modal-layer">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-card glass-card" id="modal-card">
+        <div class="modal-head">
+          <div>
+            <span class="pill">Admin Action</span>
+            <h3 id="modal-title">Modal</h3>
+          </div>
+          <button class="icon-btn" type="button" data-close-modal aria-label="Close modal">
+            <i class="ri-close-line"></i>
+          </button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+
+    <div class="toast-stack" id="toast-root"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script type="module" src="../js/admin.js"></script>
+  </body>
+</html>
